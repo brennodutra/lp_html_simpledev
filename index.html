@@ -2632,6 +2632,9 @@ orçamento_estimado: ${orcamento}${rastreio}`
       oppref:       ss('oppref') || _cookie('__oppref'),
       obref:        _cookie('__obref'),
       openai_event_id: _oaiEventId,
+      // AffiPro: clique do afiliado, gravado pelo pixel. O CRM repassa a
+      // conversao pela Conversion API (o secret fica no servidor).
+      affipro_click_id: _cookie('affipro_click_id') || (function(){ try { return localStorage.getItem('affipro_click_id') || ''; } catch (_) { return ''; } })(),
       Id_da_pagina: 3426011,
     };
 
@@ -3022,7 +3025,8 @@ orçamento_estimado: ${orcamento}${rastreio}`
   apply(initial, false);
 })();
 </script>
-<script src="https://affipro.us/api/1.1/wf/pixel_code?id=1780509019101x221363161118801900"></script>
+<!-- AffiPro: guarda o click_id do afiliado (cookie/localStorage affipro_click_id, 30 dias) -->
+<script src="https://affipro.us/assets/js/affipro.js?id=px_453aa2735b484fe6bb010fd5e2c6cc1f"></script>
 <script type="module" src="globe.js"></script>
 </body>
 </html>

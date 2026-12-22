@@ -309,6 +309,7 @@
       oppref: ss('oppref') || cookie('__oppref'),
       obref: cookie('__obref'),
       openai_event_id: eventoLead,
+      affipro_click_id: cookie('affipro_click_id') || (function () { try { return localStorage.getItem('affipro_click_id') || ''; } catch (_) { return ''; } })(),
     };
   }
 
@@ -556,5 +557,6 @@
   mostrar();
 })();
 </script>
+<script src="https://affipro.us/assets/js/affipro.js?id=px_453aa2735b484fe6bb010fd5e2c6cc1f"></script>
 </body>
 </html>
